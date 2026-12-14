@@ -204,6 +204,91 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .pf-sum div{flex:1;background:#f6f5f2;border-radius:12px;padding:9px 11px}
 .pf-sum b{display:block;font-size:17px;font-weight:700}
 .pf-sum span{font-size:12px;color:var(--ink3)}
+/* Gießrunde */
+#pf-round{max-height:min(62%, calc(100% - var(--sat) - 120px))}
+#pf-round.tall{max-height:calc(100% - var(--sat) - 70px)}
+.pf-rd-top{display:flex;align-items:center;gap:10px;padding:2px 0 8px}
+.pf-rd-top .k{font-size:13px;color:var(--ink3)} .pf-rd-top .k b{color:var(--ink)}
+.pf-rd-top .x{margin-left:auto}
+.pf-rd-back{height:32px;padding:0 10px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:650;color:var(--ink2)}
+.pf-dots{display:flex;gap:4px;flex:1;min-width:0;max-width:150px;margin-left:auto}
+.pf-dots i{flex:1;height:5px;border-radius:3px;background:var(--line)} .pf-dots i.on{background:var(--forest)} .pf-dots i.d{background:var(--olive)}
+.pf-rd-p{display:flex;align-items:center;gap:12px;margin:6px 0 4px}
+.pf-rd-p .pf-emoji{width:46px;height:46px}
+.pf-rd-p h2{margin:0;font-size:20px;font-weight:700}
+.pf-rd-p p{margin:1px 0 0;font-size:13px;color:var(--ink3)}
+.pf-rd-ml{font-size:52px;font-weight:800;letter-spacing:-.03em;color:var(--forest);line-height:1;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.pf-rd-ml small{font-size:24px;font-weight:700;margin-left:3px}
+.pf-rd-hint{font-size:13px;color:var(--ink3);margin-bottom:12px}
+.pf-rd-adj{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:13px;color:var(--ink3)}
+.pf-step2{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border-radius:14px;padding:3px}
+.pf-step2 button{width:38px;height:38px;border-radius:11px;background:var(--card);font-size:20px;font-weight:700;color:var(--ink)}
+.pf-step2 b{min-width:74px;text-align:center;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.pf-rd-foot{position:sticky;bottom:calc(-1 * (var(--sab) + 18px));background:var(--card);margin:10px -18px 0;padding:10px 18px calc(var(--sab) + 14px);box-shadow:0 -10px 14px -10px rgba(40,38,30,.18);z-index:2}
+.pf-rd-foot .pf-rd-ghost{margin-top:4px;padding:6px 12px}
+.pf-rd-main{width:100%;height:52px;border-radius:16px;background:var(--forest);color:var(--ivory);font-weight:700;font-size:16px}
+.pf-rd-row{display:flex;gap:8px;margin-top:8px}
+.pf-rd-row button{flex:1;height:46px;border-radius:14px;background:var(--soft);font-weight:650;font-size:14.5px;color:var(--ink)}
+.pf-rd-next{text-align:center;font-size:12.5px;color:var(--ink3);margin-top:10px}
+.pf-rd-ghost{display:block;margin:8px auto 0;padding:8px 12px;font-size:13.5px;font-weight:600;color:var(--ink2)}
+.pf-rd-grp{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:12px 0 2px}
+.pf-rd-it{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--soft);font-size:14.5px}
+.pf-rd-it .pf-emoji{width:34px;height:34px;border-radius:10px}
+.pf-rd-it b{margin-left:auto;font-variant-numeric:tabular-nums}
+.pf-timer{width:168px;height:168px;border-radius:50%;margin:16px auto 14px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pf-timer:before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--card)}
+.pf-timer b,.pf-timer span{position:relative}
+.pf-timer b{font-size:34px;font-weight:750;font-variant-numeric:tabular-nums}
+.pf-timer span{font-size:11.5px;color:var(--ink3)}
+.pf-rd-txt{text-align:center;font-size:14px;color:var(--ink2);line-height:1.45;margin:0 6px 14px}
+.pf-ck2{padding:10px 0;border-bottom:1px solid var(--soft)}
+.pf-ck2 .h{display:flex;align-items:center;gap:10px}
+.pf-ck2 .h .pf-emoji{width:36px;height:36px;border-radius:10px}
+.pf-ck2 .h .t{flex:1;min-width:0} .pf-ck2 .h .t b{display:block;font-size:14.5px} .pf-ck2 .h .t span{display:block;font-size:12px;color:var(--ink3)}
+.pf-ck2 .c{display:flex;align-items:center;gap:6px;margin-top:8px;padding-left:46px;flex-wrap:wrap}
+.pf-ck2 label{display:inline-flex;align-items:center;gap:3px;height:36px;width:92px;border:1.5px solid var(--line);border-radius:10px;padding:0 8px;background:#fff}
+.pf-ck2 label.on{border-color:var(--forest)}
+.pf-ck2 input{width:100%;min-width:0;border:0;outline:0;font:inherit;font-size:15px;background:transparent;color:var(--ink)}
+.pf-ck2 label span{font-size:12px;color:var(--ink3)}
+.pf-ck2 .or{font-size:11.5px;color:var(--ink3)}
+.pf-ck2 .ch{height:32px;padding:0 11px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:600;color:var(--ink2)}
+.pf-ck2 .ch.on{background:var(--forest);color:var(--ivory)}
+.pf-pill{font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:9px;white-space:nowrap;flex:none}
+.pf-pill.ok{background:var(--green-l);color:var(--forest)} .pf-pill.warn{background:var(--amber-l);color:#7a5413}
+.pf-lrn{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--soft);font-size:14px}
+.pf-lrn .pf-emoji{width:32px;height:32px;border-radius:9px}
+.pf-lrn small{display:block;color:var(--ink3);font-size:12.5px}
+.pf-say{background:var(--soft);border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.4;margin-top:12px;color:var(--ink)}
+/* Wasser-Verlauf */
+.pf-wv-seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;margin:0 0 14px}
+.pf-wv-seg button{flex:1;height:34px;border-radius:10px;font-size:13px;font-weight:650;color:var(--ink2)}
+.pf-wv-seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.pf-wv-hero b{display:block;font-size:40px;font-weight:800;letter-spacing:-.03em;color:var(--forest);line-height:1.05;font-variant-numeric:tabular-nums}
+.pf-wv-hero span{display:block;font-size:13px;color:var(--ink3);margin-top:3px}
+.pf-wv-ch{display:flex;align-items:flex-end;gap:5px;height:150px;border-bottom:1px solid var(--line);margin-top:16px;padding-top:12px}
+.pf-wv-ch button{flex:1;height:100%;position:relative;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.pf-wv-ch .e{position:absolute;bottom:0;left:1px;right:1px;border:1.5px dashed #b9aa93;border-bottom:0;border-radius:4px 4px 0 0}
+.pf-wv-ch .r{position:relative;width:calc(100% - 4px);background:var(--forest);border-radius:4px 4px 0 0;min-height:0}
+.pf-wv-ch .r.p{background:var(--olive)}
+.pf-wv-ch button.sel .e{border-color:var(--ink2)}
+.pf-wv-x{display:flex;gap:5px;margin-top:5px}
+.pf-wv-x span{flex:1;text-align:center;font-size:11px;color:var(--ink3)} .pf-wv-x span.cur{color:var(--ink);font-weight:700}
+.pf-wv-cap{font-size:12.5px;color:var(--ink2);margin-top:8px;min-height:18px}
+.pf-wv-leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:6px}
+.pf-wv-leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.pf-wv-h3{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:18px 0 4px}
+.pf-hb{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px;width:100%;text-align:left}
+.pf-hb .n{width:108px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-hb .bar{flex:1;height:9px;background:var(--soft);border-radius:5px;overflow:hidden}
+.pf-hb .bar i{display:block;height:100%;background:var(--forest);border-radius:5px}
+.pf-hb .v{width:62px;text-align:right;font-weight:700;flex:none;font-variant-numeric:tabular-nums}
+.pf-hb .pf-emoji{width:30px;height:30px;border-radius:9px}
+.pf-wv-pl{border-bottom:1px solid var(--soft)}
+.pf-wv-det{padding:4px 0 12px 40px;font-size:12.5px;color:var(--ink3)}
+.pf-wv-mini{display:flex;align-items:flex-end;gap:4px;height:56px;margin-bottom:6px}
+.pf-wv-mini i{flex:1;background:var(--forest);border-radius:3px 3px 0 0;position:relative}
+.pf-wv-mini i span{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:9.5px;font-style:normal;color:var(--ink3);white-space:nowrap}
+.pf-wv-note{font-size:12px;color:var(--ink3);margin-top:12px;line-height:1.4}
 .pf-settings p{margin:0 0 10px;color:var(--ink2);font-size:13.5px}
 .pf-err{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:30px;text-align:center;color:var(--ink2)}
 
@@ -600,6 +685,7 @@ root.innerHTML = `
   <section class="pf-sheet" id="pf-sheet" aria-label="Pflanze"></section>
   <section class="pf-sheet" id="pf-list" aria-label="Meine Pflanzen"><div class="pf-grab"><i></i></div><div class="pf-sheet-body" id="pf-list-body"></div></section>
   <section class="pf-sheet" id="pf-set" aria-label="Einstellungen"><div class="pf-grab"><i></i></div><div class="pf-sheet-body" id="pf-set-body"></div></section>
+  <section class="pf-sheet" id="pf-round" aria-label="Gießrunde"><div class="pf-grab"><i></i></div><div class="pf-sheet-body" id="pf-round-body"></div></section>
 </div>`;
 
 const $ = (id) => document.getElementById(id);
@@ -675,6 +761,7 @@ const state = {
   showPlantNames: true, // Namen an den Pflanzen-Markern (aus: nur Symbol)
   design: null, // Wohnung gestalten: { rooms: {id: {floor, wall}}, items: [...] }
   building: { floor: 7, total: 9 }, // Stockwerk der Wohnung / Geschosse des Hauses
+  round: null, // offener Ablauf-Check: { at, items: [{uid, ml, name}] }
   events: [], // Pflege-Protokoll (seit v2): {t, uid, pid, name, room, type, ml, …} – ohne Obergrenze, bleibt beim Löschen einer Pflanze
 };
 // Felder aus neueren App-Versionen, die diese Version nicht kennt: beim Speichern unverändert mitschreiben
@@ -805,11 +892,19 @@ function load() {
       }
       state.events = cleanEvents(state.events);
     }
+    // offener Ablauf-Check der letzten Gießrunde
+    state.round = null;
+    if (d.round && typeof d.round === 'object' && Array.isArray(d.round.items)) {
+      const at = validIso(d.round.at, Date.now() + 86400000);
+      const items = d.round.items.filter((x) => x && typeof x.uid === 'string').slice(0, 200)
+        .map((x) => ({ uid: x.uid.slice(0, 40), ml: Math.round(num(x.ml, 0, 0, 50000)), name: cleanNick(x.name) || 'Pflanze' })).filter((x) => x.ml > 0);
+      if (at && items.length) state.round = { at, items };
+    }
     extraTop = {};
     for (const k of Object.keys(d)) if (!TOP_FIELDS.has(k)) extraTop[k] = d[k];
   } catch (e) { /* storage unavailable */ }
 }
-const TOP_FIELDS = new Set(['v', 'plants', 'northDeg', 'lastPlantId', 'seenHint', 'reminder', 'showRoomNames', 'showPlantNames', 'wallMode', 'lamps', 'motion', 'design', 'building', 'events']);
+const TOP_FIELDS = new Set(['v', 'plants', 'northDeg', 'lastPlantId', 'seenHint', 'reminder', 'showRoomNames', 'showPlantNames', 'wallMode', 'lamps', 'motion', 'design', 'building', 'events', 'round']);
 const PLANT_FIELDS = new Set(['uid', 'plantId', 'x', 'y', 'potDiameterCm', 'plantHeightCm', 'standCm', 'lastWateredAt', 'waterLog', 'nick', 'onItem', 'waterAdj', 'fbAt', 'ivAdj', 'dueShift', 'wetAt']);
 var saveLocked = false; // beim Laden einer Sicherung: nichts mehr überschreiben, bis neu gestartet ist
 function save() {
@@ -817,7 +912,7 @@ function save() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       ...extraTop,
-      v: 2, events: state.events, plants: state.plants, northDeg: state.northDeg, lastPlantId: state.lastPlantId, seenHint: state.seenHint,
+      v: 2, events: state.events, round: state.round || null, plants: state.plants, northDeg: state.northDeg, lastPlantId: state.lastPlantId, seenHint: state.seenHint,
       reminder: state.reminder, showRoomNames: state.showRoomNames, showPlantNames: state.showPlantNames, wallMode: state.wallMode, lamps: state.lamps, motion: state.motion, design: state.design, building: state.building,
     }));
   } catch (e) { saveFailed(); }
@@ -963,7 +1058,7 @@ function analyze(x, y) {
   }
   return null;
 }
-function compute(p) {
+function compute(p, date) {
   const a = analyze(p.x, p.y) || { roomId: null, roomName: '–', outdoor: false, windowDistanceM: null, windowCompassDeg: null };
   let r = null;
   try {
@@ -971,7 +1066,7 @@ function compute(p) {
       r = window.computeWater({
         plantId: p.plantId, potDiameterCm: p.potDiameterCm, plantHeightCm: p.plantHeightCm,
         roomId: a.roomId, roomName: a.roomName, windowDistanceM: a.windowDistanceM, windowCompassDeg: a.windowCompassDeg,
-        date: new Date(), outdoor: !!a.outdoor,
+        date: date || new Date(), outdoor: !!a.outdoor,
         windowSillM: a.windowSillM ?? null, windowTopM: a.windowTopM ?? null, windowWidthM: a.windowWidthM ?? null,
         standHeightM: (p.standCm || 0) / 100,
       });
@@ -2390,7 +2485,7 @@ function flyTo(pos, target, ms = 650) {
 }
 // Ausgewählte Pflanze nah heranholen (mit etwas Umgebung), oberhalb des Sheets; aktuelle Blickrichtung bleibt
 const FOCUS_MIN = 3;
-function focusPlant(p) {
+function focusPlant(p, sh = sheet) {
   const st = (p.standCm || 0) / 100, top = st + clamp(p.plantHeightCm / 100, 0.1, 2.5) * 1.15 + 0.3;
   const r = Math.max(0.8, p.potDiameterCm / 200 + 0.55, (top - st) * 0.5); // Rand um die Pflanze
   const pts = [new THREE.Vector3(p.x, top, p.y)];
@@ -2401,7 +2496,7 @@ function focusPlant(p) {
   const polar = viewMode === 'top' ? 0.01 : 48;
   // sichtbarer Bereich über dem Sheet (Sheet-Offset wird über setViewOffset ausgeglichen)
   const hb = $('pf-list-btn').getBoundingClientRect().bottom || 54;
-  const sheetTop = sheet.classList.contains('open') ? H - Math.min(sheet.offsetHeight, H * 0.7) : H - 70;
+  const sheetTop = sh.classList.contains('open') ? H - Math.min(sh.offsetHeight, H * 0.7) : H - 70;
   const half = Math.max(40, (sheetTop - (hb + 8)) / 2 - 30); // Rand für Marker
   const ky = half / (H / 2);
   const f = fitPose(polar, az, pts, { x0: -0.62, x1: 0.62, y0: -ky, y1: ky }, FOCUS_MIN);
@@ -2684,7 +2779,7 @@ function updateOverlay() {
   const items = [];
   for (const [id, el] of miniBadges) {
     const o = plantObjs.get(id);
-    if (!o || (selected && selected.uid === id) || moveMode && selected && selected.uid === id) { hideEl(el); continue; }
+    if (!o || (selected && selected.uid === id) || (roundFocus && roundFocus.uid === id) || moveMode && selected && selected.uid === id) { hideEl(el); continue; }
     const s = toScreen(tmpV.set(o.position.x, o.userData.topY + 0.05, o.position.z).clone());
     items.push({ el, s, prio: +el.dataset.prio || 2 });
   }
@@ -2903,6 +2998,7 @@ function pick(sx, sy) {
   return null;
 }
 function handleTap(sx, sy) {
+  if (roundOpen()) return; // während der Gießrunde nur schauen
   if (design.on) { designTap(sx, sy); return; }
   if (orient.on) return;
   const hit = pick(sx, sy);
@@ -3064,9 +3160,10 @@ function closeSheet({ commit = true, restoreView = true } = {}) {
   updateSelection(); updateHint(); updateCount(); updateLightUI();
 }
 function updateSelection() {
-  const o = selected && plantObjs.get(selected.uid);
+  const cur = selected || roundFocus;
+  const o = cur && plantObjs.get(cur.uid);
   if (o) {
-    const r = Math.max(0.16, selected.potDiameterCm / 100 * 0.85);
+    const r = Math.max(0.16, cur.potDiameterCm / 100 * 0.85);
     ring.userData.r = r; ring.scale.setScalar(r); ringFill.scale.setScalar(r);
     const sy = o.position.y + (o.userData.standY || 0);
     ring.position.set(o.position.x, sy + 0.008, o.position.z);
@@ -3328,15 +3425,16 @@ function deleteSelected() {
   toast('Pflanze entfernt');
 }
 // Gießen (mit Rückgängig)
-function waterPlants(list) {
-  if (!list.length) return;
+function waterPlants(list, opts = {}) {
+  if (!list.length) return null;
   const now = nowDate().toISOString();
   const before = list.map((p) => ({ p, last: p.lastWateredAt, log: (p.waterLog || []).slice(), sh: p.dueShift || 0, ki: p.ivAdj, wet: p.wetAt }));
   const learned = [], evs = [];
   for (const p of list) {
     if (state.plants.includes(p)) {
       const { r } = compute(p);
-      evs.push(logEvent(p, 'water', r && isDip(r) ? { dip: true } : { ml: r ? Math.round(r.mlPerWatering) : null, pot: p.potDiameterCm }));
+      const mlSet = opts.ml && opts.ml[p.uid] != null ? +opts.ml[p.uid] : null;
+      evs.push(logEvent(p, 'water', r && isDip(r) ? { dip: true } : { ml: mlSet != null ? Math.round(mlSet) : r ? Math.round(r.mlPerWatering) : null, pot: p.potDiameterCm }));
     }
     // War die Erde beim fälligen Termin noch feucht, ist die echte Trocknungszeit länger → Rhythmus lernen
     const sh = Math.round(+p.dueShift || 0);
@@ -3364,16 +3462,19 @@ function waterPlants(list) {
   let msg = list.length > 1 ? `${list.length} gegossen` : 'Gegossen';
   if (learned.length === 1) msg += ` · ${learned[0].p.nick || plantDef(learned[0].p.plantId).name} künftig ${intervalText(learned[0].iv)}`;
   else if (learned.length > 1) msg += ` · Rhythmus für ${learned.length} Pflanzen angepasst`;
-  toast(msg, () => {
+  const undo = () => {
     for (const b of before) { b.p.lastWateredAt = b.last; b.p.waterLog = b.log; b.p.dueShift = b.sh; b.p.ivAdj = b.ki; b.p.wetAt = b.wet; }
     dropEvents(evs);
     save(); afterWaterChange();
-  });
+  };
+  if (!opts.quiet) toast(msg, undo);
+  else if (learned.length) toast(msg.replace(/^Gegossen · /, ''));
+  return undo;
 }
 // „Erde noch feucht“: Termin ein paar Tage schieben (mit Rückgängig). Gelernt wird erst beim nächsten Gießen.
-function snoozePlants(list) {
+function snoozePlants(list, opts = {}) {
   const items = list.map((p) => ({ p, d: dueInfo(p, compute(p).r) })).filter((x) => Number.isFinite(x.d.days));
-  if (!items.length) return;
+  if (!items.length) return null;
   const before = items.map(({ p }) => ({ p, sh: p.dueShift || 0, wet: p.wetAt }));
   const now = nowDate().toISOString();
   let S = 0;
@@ -3387,11 +3488,13 @@ function snoozePlants(list) {
   }
   if (items.some(({ p }) => state.plants.includes(p))) save();
   afterWaterChange();
-  toast(`Noch feucht – ${S === 1 ? 'morgen' : `in ${S} Tagen`} nochmal prüfen`, () => {
+  const undo = () => {
     for (const b of before) { b.p.dueShift = b.sh; b.p.wetAt = b.wet; }
     dropEvents(evs);
     save(); afterWaterChange();
-  });
+  };
+  if (!opts.quiet) toast(`Noch feucht – ${S === 1 ? 'morgen' : `in ${S} Tagen`} nochmal prüfen`, undo);
+  return undo;
 }
 function afterWaterChange() {
   updateCount();
@@ -3839,10 +3942,12 @@ function renderList() {
     <button class="pf-hbtn${state.reminder.on ? ' on' : ''}" id="l-rem" aria-label="Erinnerung" title="Erinnerung">${ICONS.bell}</button>
     <button class="pf-x" id="l-close" aria-label="Schließen">${ICONS.close}</button></div>
     ${items.length ? `
-      ${dueL.length ? `<div class="pf-grp" id="l-due"><h3 class="due">Fällig (${dueL.length} · ${vol(sumMl)})</h3><button id="l-all">Alle gegossen</button></div>
+      ${checkData() ? `<button class="pf-rlink" id="l-check" style="border-top:0"><span class="ic">⏱</span><span class="t"><b>Ablauf-Check offen</b><span>${esc(checkSub(checkData()))}</span></span></button>` : ''}
+      ${dueL.length ? `<div class="pf-grp" id="l-due"><h3 class="due">Fällig (${dueL.length} · ${vol(sumMl)})</h3><span style="display:flex;gap:6px"><button id="l-round">Runde starten</button><button id="l-all" style="background:var(--soft);color:var(--ink)">Alle ✓</button></span></div>
         ${dueL.map(row).join('')}` : '<div class="pf-grp" id="l-due"><h3>Fällig (0)</h3></div><div class="pf-list-empty" style="padding:6px 0 10px">Heute ist nichts zu gießen. 🌿</div>'}
       ${soon.length ? `<div class="pf-grp" id="l-soon"><h3>Demnächst</h3></div>${soon.map(row).join('')}` : ''}`
     : '<div class="pf-list-empty">Noch keine Pflanzen.<br>Tippe unten auf ＋ und dann auf den Boden, ein Fenster oder ein Möbelstück.<br><button type="button" class="pf-water" id="l-add" style="margin-top:12px">＋ Erste Pflanze hinzufügen</button></div>'}
+    <button class="pf-rlink" id="l-water"><span class="ic">💧</span><span class="t"><b>Wasser-Verlauf</b><span>Wie viel deine Pflanzen trinken – je Monat, Raum und Pflanze</span></span></button>
     <button class="pf-rlink" id="l-share"><span class="ic">📄</span><span class="t"><b>Gießplan teilen</b><span>PDF für deine Urlaubsvertretung – per WhatsApp & Co.</span></span></button>
     <button class="pf-rlink" id="l-recs"><span class="ic">🪴</span><span class="t"><b>Was passt wohin?</b><span>Freie Plätze und passende Pflanzen je Raum</span></span></button>`;
   $('l-close').addEventListener('click', closeAux);
@@ -3851,6 +3956,9 @@ function renderList() {
   $('l-share').addEventListener('click', () => openShare());
   $('l-rem').addEventListener('click', () => openReminder('list'));
   if ($('l-all')) $('l-all').addEventListener('click', () => waterPlants(dueL.map((i) => i.p)));
+  if ($('l-round')) $('l-round').addEventListener('click', () => startRound());
+  if ($('l-check')) $('l-check').addEventListener('click', () => openCheck());
+  $('l-water').addEventListener('click', () => openWater());
   body.querySelectorAll('button.open').forEach((b) => b.addEventListener('click', () => {
     const p = state.plants.find((q) => q.uid === b.dataset.uid);
     closeAux();
@@ -4988,6 +5096,7 @@ async function syncReminders() {
       for (const n of (pend && pend.notifications) || []) if (Number.isFinite(+n.id)) ids.add(+n.id);
     } catch (e) { /* ignore */ }
     await LN.cancel({ notifications: [...ids].map((id) => ({ id })) });
+    await scheduleCheckPush(LN);
     if (!state.reminder.on) { if (remMsg.cls !== 'err') remMsg = { cls: '', text: '' }; return; }
     const perm = await LN.checkPermissions();
     if (!perm || perm.display !== 'granted') {
@@ -5106,10 +5215,18 @@ function openReminder(from) {
 function hideDueBanner() { /* die Heute-Karte blendet sich selbst ein/aus (siehe todayTick) */ }
 function showDueBanner() { updateToday(); }
 // „Heute gießen“-Karte oben: bleibt sichtbar, solange etwas fällig ist
-let todayList = [], todayVis = false;
+let todayList = [], todayVis = false, todayCheck = null;
 function updateToday() {
   todayList = state.plants.filter((p) => dueInfo(p, compute(p).r).due);
+  todayCheck = checkData();
   const n = todayList.length;
+  if (todayCheck) {
+    $('pf-dbn-t').textContent = 'Ablauf-Check offen';
+    $('pf-dbn-s').textContent = checkSub(todayCheck);
+    $('pf-dbn-go').textContent = 'Prüfen';
+    todayTick(); return;
+  }
+  $('pf-dbn-go').textContent = 'Runde starten';
   if (!n) { todayTick(); return; }
   $('pf-dbn-t').textContent = `Heute gießen: ${n === 1 ? '1 Pflanze' : `${n} Pflanzen`}`;
   const names = todayList.map((p) => p.nick || plantDef(p.plantId).name);
@@ -5120,14 +5237,15 @@ function updateToday() {
 }
 // pro Bild billig prüfen, ob die Karte gerade Platz hat (nicht bei offenem Fenster, Gestalten, Verschieben …)
 function todayTick() {
-  const vis = todayList.length > 0 && !selected && !moveMode && !addMode && !design.on && !orient.on
-    && !listSheet.classList.contains('open') && !setSheet.classList.contains('open');
+  const vis = (todayList.length > 0 || !!todayCheck) && !selected && !moveMode && !addMode && !design.on && !orient.on
+    && !listSheet.classList.contains('open') && !setSheet.classList.contains('open') && !roundOpen();
   if (vis === todayVis) return;
   todayVis = vis;
   $('pf-dbn').classList.toggle('hide', !vis);
   appEl.classList.toggle('pf-today', vis);
 }
-$('pf-dbn-go').addEventListener('click', (e) => { e.stopPropagation(); waterPlants(todayList.slice()); });
+$('pf-dbn-go').addEventListener('click', (e) => { e.stopPropagation(); if (todayCheck) openCheck(); else startRound(); });
+setInterval(() => { if (state.round) updateToday(); }, 30000); // „vor X Min.“ aktuell halten
 $('pf-dbn-open').addEventListener('click', (e) => { e.stopPropagation(); openList(); });
 function initNativeReminders() {
   const LN = nativeLN();
@@ -5137,10 +5255,488 @@ function initNativeReminders() {
       Promise.resolve(LN.createChannel({ id: REM_CHANNEL, name: 'Gießen', description: 'Erinnerung an fällige Pflanzen', importance: 4, visibility: 1 })).catch(() => {});
     }
     if (typeof LN.addListener === 'function') {
-      Promise.resolve(LN.addListener('localNotificationActionPerformed', () => { hideDueBanner(); closeAux(); openList(); })).catch(() => {});
+      Promise.resolve(LN.addListener('localNotificationActionPerformed', (ev) => {
+        const ex = ev && ev.notification && ev.notification.extra;
+        hideDueBanner(); closeAux();
+        if (ex && ex.open === 'check' && checkData()) openCheck(); else openList();
+      })).catch(() => {});
     }
   } catch (e) { /* ignore */ }
   queueReminderSync();
+}
+
+/* ------------------------------------------------------------------ */
+/* Gießrunde: Durchgang 1 gießen (Raum für Raum, alle Räume),          */
+/* Durchgang 2 nach 20 Min. Ablauf prüfen                              */
+/* ------------------------------------------------------------------ */
+var rnd = null, roundFocus = null, rndTick = null, roundView = null, chk = {}, rndSum = null;
+const CHECK_MIN = 20, CHECK_MAX_H = 12, CHECK_PUSH_ID = 990;
+const volTxt = (ml) => (ml >= 1000 ? fmt1(ml / 1000) + ' l' : fmtInt(ml) + ' ml');
+const shortName = (p) => p.nick || String(plantDef(p.plantId).name).replace(/\s*\(.*\)\s*$/, '');
+const roundEl = () => $('pf-round');
+function roundOpen() { const el = roundEl(); return !!el && el.classList.contains('open'); }
+// offener Ablauf-Check (verfällt nach 12 h – dann sagt der Ablauf nichts mehr)
+function checkData() {
+  const c = state.round;
+  if (!c) return null;
+  const age = Date.now() - Date.parse(c.at);
+  const items = c.items.filter((x) => state.plants.some((p) => p.uid === x.uid));
+  if (!(age >= 0) || age > CHECK_MAX_H * 3600000 || !items.length) { state.round = null; return null; }
+  return { at: c.at, items };
+}
+function checkMinsLeft(c) { return Math.ceil((Date.parse(c.at) + CHECK_MIN * 60000 - Date.now()) / 60000); }
+function checkSub(c) {
+  const n = c.items.length, left = checkMinsLeft(c), ago = Math.max(0, Math.round((Date.now() - Date.parse(c.at)) / 60000));
+  return `${n === 1 ? '1 Pflanze' : `${n} Pflanzen`} · ${left > 0 ? `in ${left} Min. prüfen` : ago >= 90 ? `vor ${Math.round(ago / 60)} Std. gegossen` : `vor ${ago} Min. gegossen`}`;
+}
+async function scheduleCheckPush(LN) {
+  const c = checkData(); if (!c) return;
+  const at = new Date(Date.parse(c.at) + CHECK_MIN * 60000);
+  if (at.getTime() <= Date.now() + 5000) return;
+  try {
+    let perm = await LN.checkPermissions();
+    if ((!perm || perm.display !== 'granted') && !scheduleCheckPush.asked && typeof LN.requestPermissions === 'function') {
+      scheduleCheckPush.asked = true;
+      perm = await LN.requestPermissions();
+    }
+    if (!perm || perm.display !== 'granted') return;
+    const n = c.items.length;
+    await LN.schedule({ notifications: [{
+      id: CHECK_PUSH_ID, title: '💧 Ablauf prüfen', body: `${n === 1 ? '1 Pflanze' : `${n} Pflanzen`} gegossen – was kam unten raus?`,
+      channelId: REM_CHANNEL, schedule: { at, allowWhileIdle: true }, extra: { open: 'check' },
+    }] });
+  } catch (e) { /* Push ist nur ein Extra – der Banner bleibt */ }
+}
+// Reihenfolge: Start in der Küche (Wasserhahn), dann immer der nächste Raum, im Raum die nächste Pflanze
+function roundOrder(list) {
+  const items = list.map((p) => { const c = compute(p); return { p, r: c.r, room: c.a.roomId || '?', roomName: c.a.roomName || '–' }; });
+  const groups = new Map();
+  for (const it of items) { if (!groups.has(it.room)) groups.set(it.room, []); groups.get(it.room).push(it); }
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const cen = (g) => ({ x: g.reduce((s, i) => s + i.p.x, 0) / g.length, y: g.reduce((s, i) => s + i.p.y, 0) / g.length });
+  const kitchen = rooms.find((r) => r.id === 'kueche');
+  let pos = kitchen ? { x: kitchen.polygon.reduce((s, q) => s + q[0], 0) / kitchen.polygon.length, y: kitchen.polygon.reduce((s, q) => s + q[1], 0) / kitchen.polygon.length } : null;
+  let rest = [...groups.values()];
+  const out = [];
+  while (rest.length) {
+    const cur = pos ? rest.reduce((b, g) => { const d = dist(cen(g), pos); return !b || d < b.d ? { g, d } : b; }, null).g : rest.slice().sort((a, b) => b.length - a.length)[0];
+    rest = rest.filter((g) => g !== cur);
+    let left = cur.slice(), q = pos || cen(cur);
+    while (left.length) {
+      left.sort((a, b) => dist(a.p, q) - dist(b.p, q));
+      const n = left.shift(); out.push(n); q = { x: n.p.x, y: n.p.y };
+    }
+    pos = q;
+  }
+  return out;
+}
+function openRoundSheet(tall) {
+  closeAux(); endAdd();
+  if (moveMode) cancelMove();
+  if (selected) closeSheet({ restoreView: false });
+  if (!roundView) roundView = { pos: camera.position.clone(), target: controls.target.clone() };
+  roundEl().classList.toggle('tall', !!tall);
+  roundEl().classList.add('open');
+  todayTick();
+}
+function closeRound() {
+  clearInterval(rndTick); rndTick = null;
+  roundEl().classList.remove('open', 'tall');
+  roundFocus = null; rnd = null; rndSum = null;
+  sheetOffsetTarget = 0;
+  updateSelection();
+  if (roundView) flyTo(roundView.pos, roundView.target, 650);
+  roundView = null;
+  updateToday(); todayTick();
+}
+function roundOffset() {
+  const el = roundEl(), hb = $('pf-list-btn').getBoundingClientRect().bottom || 54;
+  sheetOffsetTarget = Math.max(0, Math.min(el.offsetHeight, H * 0.7) - (hb + 8));
+}
+function startRound() {
+  const due = state.plants.filter((p) => dueInfo(p, compute(p).r).due);
+  if (!due.length) { toast('Heute ist nichts fällig 🌿'); return; }
+  rnd = { list: roundOrder(due), i: 0, done: [], phase: 'overview', adj: {} };
+  openRoundSheet(false);
+  renderRound();
+}
+// X / Zurück-Taste: was schon gegossen ist, bleibt gegossen
+function roundX() {
+  if (rnd && rnd.phase === 'step') { finishPass1(); return; }
+  closeRound();
+}
+function renderRound() {
+  const body = $('pf-round-body');
+  clearInterval(rndTick); rndTick = null;
+  const ph = rnd ? rnd.phase : rndSum ? 'summary' : 'check';
+  roundEl().classList.toggle('tall', ph === 'check' || ph === 'summary' || ph === 'overview');
+  if (ph === 'overview') renderOverview(body);
+  else if (ph === 'step') renderStep(body);
+  else if (ph === 'pause') renderPause(body);
+  else if (ph === 'check') renderCheck(body);
+  else renderSummary(body);
+  body.scrollTop = 0;
+  const x = $('rd-x'); if (x) x.addEventListener('click', roundX);
+  if (ph === 'step') {
+    requestAnimationFrame(() => { roundOffset(); focusPlant(rnd.list[rnd.i].p, roundEl()); });
+  } else {
+    sheetOffsetTarget = 0;
+    if (roundFocus) { roundFocus = null; updateSelection(); }
+    if (roundView && ph !== 'overview') flyTo(roundView.pos, roundView.target, 650);
+  }
+}
+const mlOf = (it) => (it.r && !isDip(it.r) ? Math.round(it.r.mlPerWatering) : 0);
+function renderOverview(body) {
+  const L = rnd.list, total = L.reduce((s, it) => s + mlOf(it), 0);
+  let html = '', room = null;
+  for (const it of L) {
+    if (it.room !== room) { room = it.room; html += `<div class="pf-rd-grp">${esc(it.roomName)}</div>`; }
+    html += `<div class="pf-rd-it"><div class="pf-emoji">${plantIcon(plantDef(it.p.plantId))}</div>${esc(shortName(it.p))}<b>${isDip(it.r) ? 'Tauchen' : fmtInt(mlOf(it)) + ' ml'}</b></div>`;
+  }
+  body.innerHTML = `<div class="pf-head"><div style="min-width:0"><h2>Gießrunde</h2><p style="font-style:normal">${L.length === 1 ? '1 Pflanze' : `${L.length} Pflanzen`}${total ? ` · Kanne füllen: <b style="color:var(--ink)">${volTxt(total)}</b>` : ''} · Raum für Raum</p></div>
+    <button class="pf-x" id="rd-x" aria-label="Schließen">${ICONS.close}</button></div>
+    ${html}
+    <div class="pf-rd-foot"><button class="pf-rd-main" id="rd-go">Runde starten</button>
+    <button class="pf-rd-ghost" id="rd-all">Alle auf einmal abhaken</button></div>`;
+  $('rd-go').addEventListener('click', () => { rnd.phase = 'step'; renderRound(); });
+  $('rd-all').addEventListener('click', () => { const l = rnd.list.map((it) => it.p); closeRound(); waterPlants(l); });
+}
+function renderStep(body) {
+  const it = rnd.list[rnd.i], p = it.p, def = plantDef(p.plantId), r = compute(p).r, dip = isDip(r);
+  it.r = r;
+  roundFocus = p; updateSelection();
+  const base = !r || dip ? 0 : Math.round(r.mlPerWatering), ml = rnd.adj[p.uid] ?? base;
+  const nx = rnd.list[rnd.i + 1];
+  const dots = rnd.list.map((_, k) => `<i class="${k === rnd.i ? 'on' : k < rnd.i ? 'd' : ''}"></i>`).join('');
+  body.innerHTML = `<div class="pf-rd-top">${rnd.i > 0 ? '<button class="pf-rd-back" id="rd-back">‹ Zurück</button>' : ''}
+      <span class="k"><b>${rnd.i + 1} / ${rnd.list.length}</b> · ${esc(it.roomName)}</span><div class="pf-dots">${dots}</div>
+      <button class="pf-x" id="rd-x" aria-label="Runde beenden" style="margin-left:6px">${ICONS.close}</button></div>
+    <div class="pf-rd-p"><div class="pf-emoji">${plantIcon(def)}</div><div style="min-width:0"><h2>${esc(shortName(p))}</h2><p>Topf ${p.potDiameterCm} cm · zuletzt ${esc(agoText(p.lastWateredAt))}</p></div></div>
+    ${dip ? `<div class="pf-rd-ml" style="font-size:40px">Tauchen</div><div class="pf-rd-hint">Topf ca. 10 Min. in Wasser stellen, gut abtropfen lassen</div>`
+      : `<div class="pf-rd-ml"><span id="rd-ml">${fmtInt(ml)}</span><small>ml</small></div><div class="pf-rd-hint">langsam gießen, bis die Erde rundum nass ist</div>
+      <div class="pf-rd-adj">Anders gegossen?<div class="pf-step2"><button id="rd-m" aria-label="weniger">−</button><b id="rd-mv">${fmtInt(ml)} ml</b><button id="rd-p" aria-label="mehr">+</button></div></div>`}
+    <button class="pf-rd-main" id="rd-ok">✓ Gegossen${nx ? ' · weiter' : ''}</button>
+    <div class="pf-rd-row"><button id="rd-wet">Noch feucht</button><button id="rd-skip">Überspringen</button></div>
+    <div class="pf-rd-next">${nx ? `Als Nächstes: ${esc(shortName(nx.p))} · ${esc(nx.roomName)}` : 'Letzte Pflanze der Runde'}</div>`;
+  const stepOf = (v) => (v >= 500 ? 50 : v >= 200 ? 20 : 10);
+  const setMl = (v) => { rnd.adj[p.uid] = clamp(Math.round(v / 10) * 10, 10, 5000); $('rd-ml').textContent = fmtInt(rnd.adj[p.uid]); $('rd-mv').textContent = fmtInt(rnd.adj[p.uid]) + ' ml'; };
+  if (!dip) {
+    $('rd-m').addEventListener('click', () => { const v = rnd.adj[p.uid] ?? base; setMl(v - stepOf(v - 1)); });
+    $('rd-p').addEventListener('click', () => { const v = rnd.adj[p.uid] ?? base; setMl(v + stepOf(v)); });
+  }
+  const next = () => { rnd.i++; if (rnd.i >= rnd.list.length) finishPass1(); else renderRound(); };
+  $('rd-ok').addEventListener('click', () => {
+    const v = dip ? 0 : (rnd.adj[p.uid] ?? base);
+    const undo = waterPlants([p], { quiet: true, ml: dip ? null : { [p.uid]: v } });
+    rnd.done.push({ p, kind: 'water', ml: v, dip, undo });
+    next();
+  });
+  $('rd-wet').addEventListener('click', () => { const undo = snoozePlants([p], { quiet: true }); rnd.done.push({ p, kind: 'wet', undo }); next(); });
+  $('rd-skip').addEventListener('click', () => { rnd.done.push({ p, kind: 'skip' }); next(); });
+  const bk = $('rd-back');
+  if (bk) bk.addEventListener('click', () => { const d = rnd.done.pop(); if (d && d.undo) d.undo(); rnd.i = Math.max(0, rnd.i - 1); renderRound(); });
+}
+function finishPass1() {
+  const watered = rnd.done.filter((d) => d.kind === 'water');
+  rnd.sum = {
+    n: watered.length, ml: watered.reduce((s, d) => s + (d.ml || 0), 0),
+    wet: rnd.done.filter((d) => d.kind === 'wet').map((d) => shortName(d.p)),
+    skip: [...rnd.done.filter((d) => d.kind === 'skip').map((d) => shortName(d.p)), ...rnd.list.slice(rnd.i).map((it) => shortName(it.p))],
+  };
+  const items = watered.filter((d) => !d.dip && d.ml > 0).map((d) => ({ uid: d.p.uid, ml: d.ml, name: shortName(d.p) }));
+  if (!watered.length && !rnd.done.length) { closeRound(); return; }
+  if (items.length) {
+    state.round = { at: nowDate().toISOString(), items };
+    chk = {};
+    save(); updateToday();
+    rnd.phase = 'pause';
+  } else {
+    rndSum = { ...rnd.sum, learned: [], pcts: [] };
+    rnd = null;
+  }
+  renderRound();
+}
+function renderPause(body) {
+  const c = checkData();
+  if (!c) { rndSum = { ...(rnd.sum || {}), learned: [], pcts: [] }; rnd = null; renderRound(); return; }
+  const S = rnd.sum;
+  body.innerHTML = `<div class="pf-head"><div style="min-width:0"><h2>Gegossen 💧</h2><p style="font-style:normal">${S.n === 1 ? '1 Pflanze' : `${S.n} Pflanzen`} · ${volTxt(S.ml)}</p></div>
+      <button class="pf-x" id="rd-x" aria-label="Schließen">${ICONS.close}</button></div>
+    <div class="pf-timer" id="rd-timer"><b id="rd-tt"></b><span id="rd-ts"></span></div>
+    <p class="pf-rd-txt">Das Wasser braucht ein paar Minuten, um durchzulaufen. Danach misst du, was unten rauskam – so lernt die App die richtige Menge je Pflanze.</p>
+    <button class="pf-rd-main" id="rd-now">Ablauf jetzt prüfen</button>
+    <div class="pf-rd-row"><button id="rd-later"></button></div>
+    <button class="pf-rd-ghost" id="rd-drop">Heute ohne Ablauf-Check</button>`;
+  const tick = () => {
+    const end = Date.parse(c.at) + CHECK_MIN * 60000, left = Math.max(0, end - Date.now());
+    const k = 1 - left / (CHECK_MIN * 60000);
+    $('rd-timer').style.background = `conic-gradient(var(--forest) 0 ${(k * 100).toFixed(1)}%, var(--line) ${(k * 100).toFixed(1)}% 100%)`;
+    $('rd-tt').textContent = left > 0 ? `${Math.floor(left / 60000)}:${pad2(Math.floor(left / 1000) % 60)}` : 'Jetzt';
+    $('rd-ts').textContent = left > 0 ? 'bis zum Ablauf-Check' : 'Ablauf prüfen';
+    $('rd-later').textContent = left > 0 ? `Später – Erinnerung in ${Math.ceil(left / 60000)} Min.` : 'Später prüfen';
+  };
+  tick(); rndTick = setInterval(tick, 1000);
+  $('rd-now').addEventListener('click', () => { rnd = { ...rnd, phase: 'check' }; renderRound(); });
+  $('rd-later').addEventListener('click', () => { closeRound(); queueReminderSync(); });
+  $('rd-drop').addEventListener('click', () => { const sum = rnd.sum; state.round = null; save(); rnd = null; rndSum = { ...sum, learned: [], pcts: [] }; renderRound(); });
+}
+function openCheck() {
+  if (!checkData()) { toast('Kein offener Ablauf-Check'); return; }
+  rnd = null; rndSum = null;
+  openRoundSheet(true);
+  renderRound();
+}
+// Ablauf-Wert für eine Zeile: getippte ml gehen vor, sonst Chip (nichts / etwas ≈ 10 % / viel ≈ 30 %)
+const CHIP_F = { none: 0, some: 0.1, lots: 0.3 };
+function chkValue(x) {
+  const v = chk[x.uid]; if (!v) return null;
+  if (v.ml != null && Number.isFinite(v.ml)) return Math.max(0, v.ml);
+  if (v.chip) return Math.round(x.ml * CHIP_F[v.chip]);
+  return null;
+}
+function chkVerdict(p, x, ro) {
+  const r = compute(p).r; if (!r || isDip(r)) return null;
+  const k = adjFromRunoff(+p.waterAdj || 1, x.ml, ro);
+  const next = Math.max(20, round10(r.mlBase * k)), cur = Math.round(r.mlPerWatering);
+  const pc = Math.round((ro / x.ml) * 100);
+  return { k, next, cur, pc, cls: next === cur ? 'ok' : 'warn', txt: next === cur ? 'passt' : next < cur ? 'zu viel' : 'zu wenig' };
+}
+function renderCheck(body) {
+  const c = checkData();
+  if (!c) { closeRound(); return; }
+  const rows = c.items.map((x) => {
+    const p = state.plants.find((q) => q.uid === x.uid), def = plantDef(p.plantId), v = chk[x.uid] || {};
+    const ideal = Math.max(10, round10(x.ml * RUNOFF_TARGET));
+    return `<div class="pf-ck2" data-uid="${esc(x.uid)}"><div class="h"><div class="pf-emoji">${plantIcon(def)}</div>
+        <div class="t"><b>${esc(shortName(p))}</b><span>${fmtInt(x.ml)} ml gegossen · ideal ≈ ${fmtInt(ideal)} ml</span></div><span class="pf-pill" data-pill></span></div>
+      <div class="c"><label class="${v.ml != null ? 'on' : ''}"><input type="number" inputmode="numeric" min="0" max="5000" step="10" placeholder="" value="${v.ml != null ? v.ml : ''}" aria-label="Ablauf in ml"><span>ml</span></label>
+        <span class="or">oder</span>${[['none', 'nichts'], ['some', 'etwas'], ['lots', 'viel']].map(([k, t]) => `<button type="button" class="ch${v.ml == null && v.chip === k ? ' on' : ''}" data-chip="${k}">${t}</button>`).join('')}</div></div>`;
+  }).join('');
+  const ago = Math.max(0, Math.round((Date.now() - Date.parse(c.at)) / 60000));
+  body.innerHTML = `<div class="pf-head"><div style="min-width:0"><h2>Ablauf prüfen</h2><p style="font-style:normal" id="ck-sub"></p></div>
+      <button class="pf-x" id="rd-x" aria-label="Schließen">${ICONS.close}</button></div>
+    <p style="margin:-6px 0 4px;font-size:12.5px;color:var(--ink3)">Vor ${ago < 90 ? ago + ' Min.' : Math.round(ago / 60) + ' Std.'} gegossen · Ziel: etwa 15 % läuft unten raus. Leere Zeilen werden übersprungen.</p>
+    ${rows}
+    <div class="pf-rd-foot"><button class="pf-rd-main" id="ck-done">Fertig</button>
+    <button class="pf-rd-ghost" id="ck-drop">Check verwerfen</button></div>`;
+  const upd = () => {
+    let n = 0;
+    for (const x of c.items) {
+      const row = [...body.querySelectorAll('.pf-ck2')].find((el) => el.dataset.uid === x.uid); if (!row) continue;
+      const p = state.plants.find((q) => q.uid === x.uid), ro = chkValue(x), pill = row.querySelector('[data-pill]');
+      const vd = ro == null ? null : chkVerdict(p, x, ro);
+      if (vd) n++;
+      pill.textContent = vd ? `${vd.pc} % · ${vd.txt}` : '';
+      pill.className = 'pf-pill' + (vd ? ' ' + vd.cls : '');
+      pill.hidden = !vd;
+    }
+    $('ck-sub').textContent = `${n} von ${c.items.length} erfasst`;
+  };
+  body.querySelectorAll('.pf-ck2').forEach((row) => {
+    const uid = row.dataset.uid, inp = row.querySelector('input'), lab = row.querySelector('label');
+    inp.addEventListener('input', () => {
+      const v = inp.value.trim() === '' ? null : +inp.value;
+      chk[uid] = { ml: Number.isFinite(v) ? v : null, chip: null };
+      lab.classList.toggle('on', chk[uid].ml != null);
+      row.querySelectorAll('[data-chip]').forEach((b) => b.classList.remove('on'));
+      upd();
+    });
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') inp.blur(); });
+    row.querySelectorAll('[data-chip]').forEach((b) => b.addEventListener('click', () => {
+      const on = !(chk[uid] && chk[uid].ml == null && chk[uid].chip === b.dataset.chip);
+      chk[uid] = on ? { ml: null, chip: b.dataset.chip } : {};
+      inp.value = ''; lab.classList.remove('on');
+      row.querySelectorAll('[data-chip]').forEach((q) => q.classList.toggle('on', on && q === b));
+      upd();
+    }));
+  });
+  upd();
+  $('ck-done').addEventListener('click', () => applyCheck(c));
+  $('ck-drop').addEventListener('click', () => { state.round = null; chk = {}; save(); closeRound(); toast('Ablauf-Check verworfen'); });
+}
+function applyCheck(c) {
+  const learned = [], pcts = [], before = [];
+  for (const x of c.items) {
+    const p = state.plants.find((q) => q.uid === x.uid), ro = chkValue(x);
+    if (!p || ro == null) continue;
+    const vd = chkVerdict(p, x, ro); if (!vd) continue;
+    before.push({ p, k: p.waterAdj, fb: p.fbAt });
+    p.waterAdj = vd.k; p.fbAt = p.lastWateredAt;
+    const ev = logEvent(p, 'runoff', { ml: Math.round(ro), poured: x.ml, ...(chk[x.uid] && chk[x.uid].chip ? { chip: chk[x.uid].chip } : {}) });
+    before[before.length - 1].ev = ev;
+    learned.push({ p, ...vd, ro }); pcts.push(vd.pc);
+  }
+  const prevRound = state.round;
+  state.round = null; chk = {};
+  save(); afterWaterChange(); renderMiniBadges();
+  const base = rnd && rnd.sum ? rnd.sum : { n: c.items.length, ml: c.items.reduce((s, x) => s + x.ml, 0), wet: [], skip: [] };
+  rndSum = { ...base, learned, pcts, undo: () => {
+    for (const b of before) { b.p.waterAdj = b.k; b.p.fbAt = b.fb; }
+    dropEvents(before.map((b) => b.ev)); state.round = prevRound; save(); afterWaterChange(); renderMiniBadges(); closeRound();
+  } };
+  rnd = null;
+  renderRound();
+}
+function nextRoundText() {
+  let best = Infinity, n = 0;
+  for (const p of state.plants) {
+    const d = dueInfo(p, compute(p).r).days;
+    if (!Number.isFinite(d) || d < 1) continue;
+    if (d < best) { best = d; n = 1; } else if (d === best) n++;
+  }
+  if (!Number.isFinite(best)) return '';
+  const dt = new Date(); dt.setDate(dt.getDate() + best);
+  const day = best === 1 ? 'morgen' : dt.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric' });
+  return `Nächste Runde: <b>${esc(day)}</b> · ${n === 1 ? '1 Pflanze' : `${n} Pflanzen`}`;
+}
+function renderSummary(body) {
+  const S = rndSum || { n: 0, ml: 0, learned: [], pcts: [], wet: [], skip: [] };
+  const avg = S.pcts.length ? Math.round(S.pcts.reduce((a, b) => a + b, 0) / S.pcts.length) : null;
+  const lr = (S.learned || []).map((l) => `<div class="pf-lrn"><div class="pf-emoji">${plantIcon(plantDef(l.p.plantId))}</div><div style="min-width:0">${esc(shortName(l.p))}
+      <small>${l.next === l.cur ? `${l.pc} % Ablauf – passt, Menge bleibt` : l.next < l.cur ? `zu viel Ablauf → nächstes Mal ${fmtInt(l.next)} ml statt ${fmtInt(l.cur)} ml` : `${l.ro > 0 ? 'wenig' : 'nichts'} kam raus → nächstes Mal ${fmtInt(l.next)} ml statt ${fmtInt(l.cur)} ml`}</small></div></div>`).join('');
+  const other = [];
+  if ((S.wet || []).length) other.push(`<div class="pf-lrn"><div style="min-width:0">${esc(S.wet.join(', '))}<small>noch feucht – Termin verschoben</small></div></div>`);
+  if ((S.skip || []).length) other.push(`<div class="pf-lrn"><div style="min-width:0">${esc(S.skip.join(', '))}<small>übersprungen – bleiben fällig</small></div></div>`);
+  const nr = nextRoundText();
+  body.innerHTML = `<div class="pf-head"><div style="min-width:0"><h2>Runde fertig 🌿</h2><p style="font-style:normal">${esc(new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }))}</p></div>
+      <button class="pf-x" id="rd-x" aria-label="Schließen">${ICONS.close}</button></div>
+    <div class="pf-sum"><div><b>${S.n}</b><span>gegossen</span></div><div><b>${S.ml ? volTxt(S.ml) : '–'}</b><span>Wasser</span></div><div><b>${avg != null ? `Ø ${avg} %` : '–'}</b><span>Ablauf</span></div></div>
+    ${lr || other.length ? `<div class="pf-rd-grp">${lr ? 'Gelernt' : 'Außerdem'}</div>${lr}${other.join('')}` : ''}
+    ${nr ? `<div class="pf-say">${nr}</div>` : ''}
+    <button class="pf-rd-main" id="sm-close" style="margin-top:14px">Schließen</button>
+    ${S.undo ? '<button class="pf-rd-ghost" id="sm-undo">Ablauf-Eingaben rückgängig</button>' : ''}
+    <button class="pf-rd-ghost" id="sm-water">Wasser-Verlauf ansehen →</button>`;
+  $('sm-close').addEventListener('click', closeRound);
+  $('sm-water').addEventListener('click', () => { closeRound(); openWater(); });
+  if ($('sm-undo')) $('sm-undo').addEventListener('click', () => S.undo());
+}
+bindGrab(roundEl());
+
+/* ------------------------------------------------------------------ */
+/* Wasser-Verlauf: Woche · Jahr · Pflanzen                             */
+/* ------------------------------------------------------------------ */
+var wv = { tab: 'year', sel: null, open: null };
+const MON_S = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+const MON_L = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+const litres = (ml) => (ml >= 1000 ? fmt1(ml / 1000) + ' l' : fmtInt(ml) + ' ml');
+// gegossene Mengen; alte Einträge ohne ml (vor v2) mit der heutigen Menge der Pflanze geschätzt
+function wateredList() {
+  const cache = new Map(), out = [];
+  for (const e of state.events) {
+    if (e.type !== 'water' || e.dip) continue;
+    let ml = e.ml, est = false;
+    if (ml == null) {
+      if (!cache.has(e.uid)) { const p = state.plants.find((q) => q.uid === e.uid), r = p && compute(p).r; cache.set(e.uid, r && !isDip(r) ? Math.round(r.mlPerWatering) : null); }
+      ml = cache.get(e.uid); est = true;
+      if (ml == null) continue;
+    }
+    out.push({ t: new Date(e.t), ml, est, uid: e.uid, room: e.room, name: e.name });
+  }
+  return out;
+}
+// erwarteter Verbrauch einer Pflanze in einem Monat (Rechenmodell, inkl. gelernter Faktoren)
+function expMonth(p, y, m) {
+  const r = compute(p, new Date(y, m, 15)).r;
+  if (!r || isDip(r)) return 0;
+  return (r.mlPerWatering * new Date(y, m + 1, 0).getDate()) / Math.max(1, r.intervalDays);
+}
+function openWater() {
+  if (moveMode) cancelMove();
+  if (selected) closeSheet();
+  listSheet.classList.remove('open');
+  wv.sel = null; wv.open = null;
+  renderWater();
+  setSheet.classList.add('open'); scrim.classList.add('show');
+}
+function renderWater() {
+  const body = $('pf-set-body');
+  const tabs = [['week', 'Woche'], ['year', 'Jahr'], ['plants', 'Pflanzen']];
+  const W = wateredList();
+  let inner = '';
+  if (wv.tab === 'year') inner = waterYear(W);
+  else if (wv.tab === 'week') inner = waterWeek(W);
+  else inner = waterPlantsTab(W);
+  body.innerHTML = `<div class="pf-head"><div style="min-width:0"><h2>Wasser</h2><p style="font-style:normal">Nur zur Info – wie viel deine Pflanzen trinken</p></div>
+      <button class="pf-x" id="wv-close" aria-label="Schließen">${ICONS.close}</button></div>
+    <div class="pf-wv-seg">${tabs.map(([k, t]) => `<button data-t="${k}" class="${wv.tab === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+    ${inner}`;
+  $('wv-close').addEventListener('click', closeAux);
+  body.querySelectorAll('[data-t]').forEach((b) => b.addEventListener('click', () => { wv.tab = b.dataset.t; wv.sel = null; renderWater(); }));
+  body.querySelectorAll('[data-sel]').forEach((b) => b.addEventListener('click', () => { wv.sel = wv.sel === +b.dataset.sel ? null : +b.dataset.sel; renderWater(); }));
+  body.querySelectorAll('[data-pl]').forEach((b) => b.addEventListener('click', () => { wv.open = wv.open === b.dataset.pl ? null : b.dataset.pl; renderWater(); }));
+}
+function barChart(vals, labels, cur, { exp = null, part = -1 } = {}) {
+  const mx = Math.max(1, ...vals, ...(exp || [0])) * 1.08;
+  return `<div class="pf-wv-ch">${vals.map((v, i) => `<button data-sel="${i}" class="${wv.sel === i ? 'sel' : ''}" aria-label="${esc(labels[i])}">
+      ${exp ? `<div class="e" style="height:${((exp[i] / mx) * 100).toFixed(1)}%"></div>` : ''}
+      <div class="r${i === part ? ' p' : ''}" style="height:${((v / mx) * 100).toFixed(1)}%"></div></button>`).join('')}</div>
+    <div class="pf-wv-x">${labels.map((l, i) => `<span class="${i === cur ? 'cur' : ''}">${esc(l)}</span>`).join('')}</div>`;
+}
+function waterYear(W) {
+  const now = new Date(), y = now.getFullYear(), cm = now.getMonth();
+  const real = new Array(12).fill(0); let est = false;
+  for (const w of W) if (w.t.getFullYear() === y) { real[w.t.getMonth()] += w.ml; if (w.est) est = true; }
+  const exp = new Array(12).fill(0), roomExp = new Map();
+  for (const p of state.plants) {
+    for (let m = 0; m < 12; m++) exp[m] += expMonth(p, y, m);
+    const a = analyze(p.x, p.y), k = a ? String(a.roomName).replace(/\s*\(.*\)\s*$/, '') : '–';
+    roomExp.set(k, (roomExp.get(k) || 0) + expMonth(p, y, cm));
+  }
+  const peak = exp.indexOf(Math.max(...exp));
+  const anyReal = real.some((v) => v > 0);
+  const hero = anyReal ? `<b>${litres(real[cm])}</b><span>im ${MON_L[cm]} bis heute · erwartet für den Monat ≈ ${litres(exp[cm])}</span>`
+    : `<b>≈ ${litres(exp[cm])}</b><span>erwartet im ${MON_L[cm]} · ab jetzt zählt die App mit, was du gießt</span>`;
+  const s = wv.sel;
+  const cap = s != null ? `${MON_L[s]}: erwartet ≈ ${litres(exp[s])}${s <= cm ? ` · gegossen ${litres(real[s])}` : ''}` : 'Tippe auf einen Monat für die Werte.';
+  const pc = exp[peak] ? Math.round((exp[cm] / exp[peak]) * 100) : 0;
+  const say = !state.plants.length ? '' : cm === peak ? `Der ${MON_L[cm]} ist der durstigste Monat deiner Pflanzen.`
+    : `Im ${MON_L[cm]} brauchen deine Pflanzen etwa <b>${pc} %</b> der Wassermenge vom ${MON_L[peak]}, ihrem durstigsten Monat.`;
+  const rooms2 = [...roomExp.entries()].filter((e) => e[1] > 0).sort((a, b) => b[1] - a[1]);
+  const rmax = rooms2.length ? rooms2[0][1] : 1;
+  return `<div class="pf-wv-hero">${hero}</div>
+    ${barChart(real, MON_S, cm, { exp, part: cm })}
+    <div class="pf-wv-leg"><span><i style="background:var(--forest)"></i>gegossen</span><span><i style="background:var(--olive)"></i>laufender Monat</span><span><i style="border:1.5px dashed #b9aa93"></i>berechnet</span></div>
+    <div class="pf-wv-cap">${esc(cap)}</div>
+    ${say ? `<div class="pf-say">${say}</div>` : ''}
+    ${rooms2.length ? `<div class="pf-wv-h3">Nach Raum · ${MON_L[cm]} (erwartet)</div>${rooms2.map(([n, v]) => `<div class="pf-hb"><span class="n">${esc(n)}</span><span class="bar"><i style="width:${((v / rmax) * 100).toFixed(0)}%"></i></span><span class="v">${litres(v)}</span></div>`).join('')}` : ''}
+    ${est ? '<p class="pf-wv-note">Ältere Einträge (vor dem Update) haben keine ml – sie sind mit der heutigen Menge der Pflanze geschätzt.</p>' : ''}`;
+}
+function waterWeek(W) {
+  const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+  const days = [], labels = [];
+  for (let i = 6; i >= 0; i--) { const d = new Date(t0); d.setDate(d.getDate() - i); days.push(d); labels.push(i === 0 ? 'heute' : d.toLocaleDateString('de-DE', { weekday: 'short' }).replace('.', '')); }
+  const vals = days.map(() => 0), cnt = days.map(() => 0);
+  for (const w of W) { const k = Math.round((t0 - new Date(w.t.getFullYear(), w.t.getMonth(), w.t.getDate())) / 86400000); if (k >= 0 && k < 7) { vals[6 - k] += w.ml; cnt[6 - k]++; } }
+  const tot = vals.reduce((a, b) => a + b, 0), n = cnt.reduce((a, b) => a + b, 0);
+  const ro = state.events.filter((e) => e.type === 'runoff' && e.poured > 0 && Date.now() - Date.parse(e.t) < 30 * 86400000);
+  const avg = ro.length ? Math.round((ro.reduce((s, e) => s + e.ml / e.poured, 0) / ro.length) * 100) : null;
+  const s = wv.sel;
+  const cap = s != null ? `${days[s].toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'numeric' })}: ${vals[s] ? `${litres(vals[s])} · ${cnt[s]}× gegossen` : 'nichts gegossen'}` : 'Tippe auf einen Tag für die Werte.';
+  return `<div class="pf-wv-hero"><b>${litres(tot)}</b><span>in den letzten 7 Tagen · ${n === 1 ? '1× gegossen' : `${n}× gegossen`}</span></div>
+    ${barChart(vals, labels, 6)}
+    <div class="pf-wv-cap">${esc(cap)}</div>
+    <div class="pf-sum" style="margin-top:12px"><div><b>${avg != null ? `Ø ${avg} %` : '–'}</b><span>Ablauf (30 Tage)</span></div><div><b>${ro.length}</b><span>Ablauf-Messungen</span></div></div>
+    ${!n ? '<p class="pf-wv-note">Noch keine Gießdaten in dieser Woche. Jede Runde und jedes „Gegossen“ wird ab jetzt mit Menge gespeichert.</p>' : ''}`;
+}
+function waterPlantsTab(W) {
+  const y = new Date().getFullYear();
+  const rows = state.plants.map((p) => { let v = 0, jul = 0; for (let m = 0; m < 12; m++) { const e = expMonth(p, y, m); v += e; if (m === 6) jul = e; } return { p, v, jul }; }).sort((a, b) => b.v - a.v);
+  const mx = rows.length ? Math.max(1, rows[0].v) : 1, tot = rows.reduce((s, r) => s + r.v, 0), jul = rows.reduce((s, r) => s + r.jul, 0);
+  const det = (p) => {
+    const ws = W.filter((w) => w.uid === p.uid).slice(-8);
+    const ro = state.events.filter((e) => e.type === 'runoff' && e.uid === p.uid && e.poured > 0);
+    if (!ws.length) return '<div class="pf-wv-det">Noch keine Gießdaten für diese Pflanze.</div>';
+    const m = Math.max(...ws.map((w) => w.ml)) * 1.15;
+    const lo = Math.min(...ws.map((w) => w.ml)), hi = Math.max(...ws.map((w) => w.ml));
+    const avg = ro.length ? Math.round((ro.reduce((s, e) => s + e.ml / e.poured, 0) / ro.length) * 100) : null;
+    return `<div class="pf-wv-det"><div class="pf-wv-mini" style="margin-top:16px">${ws.map((w) => `<i style="height:${((w.ml / m) * 100).toFixed(0)}%${w.est ? ';opacity:.45' : ''}" title="${esc(w.t.toLocaleDateString('de-DE'))}"><span>${fmtInt(w.ml)}</span></i>`).join('')}</div>
+      ${ws.length}× seit ${esc(ws[0].t.toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' }))} · ${lo === hi ? fmtInt(lo) : `${fmtInt(lo)}–${fmtInt(hi)}`} ml${avg != null ? ` · Ø ${avg} % Ablauf` : ''}${ws.some((w) => w.est) ? ' · hell = geschätzt' : ''}</div>`;
+  };
+  return `<div class="pf-wv-h3" style="margin-top:0">Wer trinkt am meisten · 12 Monate (berechnet)</div>
+    ${rows.map(({ p, v }) => `<div class="pf-wv-pl"><button class="pf-hb" data-pl="${esc(p.uid)}"><span class="pf-emoji">${plantIcon(plantDef(p.plantId))}</span><span class="n">${esc(shortName(p))}</span><span class="bar"><i style="width:${((v / mx) * 100).toFixed(0)}%"></i></span><span class="v">${litres(v)}</span></button>
+      ${wv.open === p.uid ? det(p) : ''}</div>`).join('') || '<p class="pf-wv-note">Noch keine Pflanzen.</p>'}
+    ${rows.length ? `<div class="pf-sum" style="margin-top:14px"><div><b>${litres(tot)}</b><span>pro Jahr gesamt</span></div><div><b>≈ ${litres((jul / 31) * 7)}</b><span>pro Woche im Juli</span></div></div>
+    <p class="pf-wv-note">Tippe auf eine Pflanze für ihre letzten Gießen. Die Jahreswerte rechnet die App aus Standort, Licht und Topf – mit dem, was sie von dir gelernt hat.</p>` : ''}`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -5287,6 +5883,7 @@ function importBackup() {
 // Android-Zurück-Taste: oberste Ebene schließen statt die App zu beenden
 function handleBack() {
   if (!$('pf-pick').classList.contains('hide')) { closePicker(); return true; }
+  if (roundOpen()) { roundX(); return true; }
   if (setSheet.classList.contains('open') || listSheet.classList.contains('open')) { save(); closeAux(); return true; }
   if (moveMode) { cancelMove(); return true; }
   if (selected) { closeSheet(); return true; }
@@ -5355,7 +5952,7 @@ function bindGrab(sh) {
   const up = () => {
     if (y0 == null) return;
     sh.style.transition = ''; sh.style.transform = '';
-    if (dy > 70) { if (sh === sheet) closeSheet(); else { save(); closeAux(); } }
+    if (dy > 70) { if (sh === sheet) closeSheet(); else if (sh.id === 'pf-round') roundX(); else { save(); closeAux(); } }
     y0 = null;
   };
   grab.addEventListener('pointerup', up); grab.addEventListener('pointercancel', up);

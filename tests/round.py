@@ -1,0 +1,78 @@
+# Test Gießrunde: Reihenfolge, Durchgang 1 (± ml, noch feucht, überspringen, zurück), Ablauf-Check (später, Neustart, ml + Chips), Wasser-Verlauf.
+# Lokal: in www/ `python3 -m http.server 8765` starten, dann `python3 tests/round.py`.
+import json
+from playwright.sync_api import sync_playwright
+plants=[("p1","monstera",2.1,1.4,26,110,0),("p2","efeutute",3.9,1.2,15,40,75),("p3","speerbogenhanf",7.0,1.4,18,60,0),
+        ("p4","basilikum",1.4,6.4,14,25,0),("p5","rosmarin",-0.3,4.4,20,40,0),("p6","pilea",6.4,2.8,14,25,0)]
+data={"v":2,"plants":[{"uid":u,"plantId":i,"x":x,"y":y,"potDiameterCm":d,"plantHeightCm":h,"standCm":s,"lastWateredAt":"2026-11-01T08:00:00.000Z","waterLog":["2026-11-01T08:00:00.000Z"],"nick":""} for (u,i,x,y,d,h,s) in plants],
+      "events":[{"t":"2026-11-0%dT08:00:00.000Z"%k,"uid":"p1","pid":"monstera","name":"Monstera","room":"wohnen","type":"water","ml":900+k*10} for k in range(1,6)],"seenHint":True}
+res={}
+def ok(n,c): res[n]=bool(c); print(('PASS ' if c else 'FAIL ')+n)
+S='tests/out/'
+import os; os.makedirs(S, exist_ok=True)
+with sync_playwright() as pw:
+    b=pw.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+    ctx=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2)
+    ctx.route('**/blank', lambda r: r.fulfill(body='<html></html>', content_type='text/html'))
+    pg=ctx.new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)))
+    pg.goto('http://localhost:8765/blank'); pg.evaluate("d=>localStorage.setItem('plantflat.v1',d)",json.dumps(data))
+    pg.goto('http://localhost:8765/index.html'); pg.wait_for_function("window.__plantflat && window.__plantflat.frames()>2",timeout=60000)
+    pg.wait_for_timeout(800)
+    ok('banner says Runde starten', pg.text_content('#pf-dbn-go')=='Runde starten')
+    pg.click('#pf-dbn-go'); pg.wait_for_timeout(700)
+    pg.screenshot(path=S+'r1_overview.png')
+    order=pg.evaluate("[...document.querySelectorAll('.pf-rd-it')].map(e=>e.textContent)")
+    print(order)
+    pg.click('#rd-go'); pg.wait_for_timeout(1400)
+    pg.screenshot(path=S+'r2_step.png')
+    first=pg.text_content('.pf-rd-p h2'); print('first',first)
+    if pg.query_selector('#rd-p'): pg.click('#rd-p'); pg.click('#rd-p')
+    mlshown=pg.text_content('#rd-mv') if pg.query_selector('#rd-mv') else None; print('adj',mlshown)
+    pg.click('#rd-ok'); pg.wait_for_timeout(500)
+    pg.click('#rd-wet'); pg.wait_for_timeout(400)
+    pg.click('#rd-skip'); pg.wait_for_timeout(400)
+    pg.click('#rd-back'); pg.wait_for_timeout(400)  # undo skip
+    ok('back goes to 3rd', pg.text_content('.pf-rd-top .k').startswith('3 /'))
+    pg.screenshot(path=S+'r3_step3.png')
+    for k in range(4): pg.click('#rd-ok'); pg.wait_for_timeout(500)
+    pg.wait_for_timeout(700)
+    pg.screenshot(path=S+'r4_pause.png')
+    st=pg.evaluate("__plantflat.state.round")
+    print('round',st)
+    ok('round has 5 items', st and len(st['items'])==5)
+    evs=pg.evaluate("__plantflat.events().slice(-7)"); print([ (e['type'],e['name'],e.get('ml')) for e in evs])
+    ok('adjusted ml logged', mlshown is None or any(e['type']=='water' and e['name']==first and e['ml']==int(mlshown.replace('.','').split()[0]) for e in evs))
+    ok('snooze logged once', sum(1 for e in evs if e['type']=='snooze')==1)
+    # later -> banner
+    pg.click('#rd-later'); pg.wait_for_timeout(900)
+    ok('banner check open', pg.text_content('#pf-dbn-t')=='Ablauf-Check offen')
+    pg.screenshot(path=S+'r5_banner.png')
+    pg.reload(); pg.wait_for_function("window.__plantflat && window.__plantflat.frames()>2",timeout=60000); pg.wait_for_timeout(800)
+    ok('check persists reload', pg.text_content('#pf-dbn-t')=='Ablauf-Check offen' and pg.text_content('#pf-dbn-go')=='Prüfen')
+    pg.click('#pf-dbn-go'); pg.wait_for_timeout(700)
+    rows=pg.query_selector_all('.pf-ck2'); print('rows',len(rows))
+    rows[0].query_selector('input').fill('120')
+    rows[1].query_selector('[data-chip=lots]').click()
+    rows[2].query_selector('[data-chip=none]').click()
+    pg.wait_for_timeout(200)
+    pg.screenshot(path=S+'r6_check.png')
+    pills=pg.evaluate("[...document.querySelectorAll('[data-pill]')].map(e=>e.textContent)"); print(pills)
+    adj0=pg.evaluate("__plantflat.state.plants.map(p=>[p.uid,p.waterAdj])")
+    pg.click('#ck-done'); pg.wait_for_timeout(600)
+    pg.screenshot(path=S+'r7_summary.png')
+    adj1=pg.evaluate("__plantflat.state.plants.map(p=>[p.uid,p.waterAdj])"); print(adj0,adj1)
+    ro=[e for e in pg.evaluate("__plantflat.events()") if e['type']=='runoff']; print(ro)
+    ok('3 runoff events', len(ro)==3)
+    ok('round cleared', pg.evaluate("__plantflat.state.round")==None)
+    pg.click('#sm-water'); pg.wait_for_timeout(700)
+    pg.screenshot(path=S+'w1_year.png')
+    pg.click('.pf-wv-ch button:nth-child(11)'); pg.wait_for_timeout(200)
+    pg.screenshot(path=S+'w1b_year_sel.png')
+    pg.click('[data-t=week]'); pg.wait_for_timeout(300); pg.screenshot(path=S+'w2_week.png')
+    pg.click('[data-t=plants]'); pg.wait_for_timeout(300)
+    pg.click('[data-pl=p1]'); pg.wait_for_timeout(300); pg.screenshot(path=S+'w3_plants.png')
+    print('errors',errs)
+    b.close()
+good = all(res.values()) and not errs
+print('ALL PASS' if good else 'SOME FAIL')
+import sys; sys.exit(0 if good else 1)
