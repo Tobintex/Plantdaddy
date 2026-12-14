@@ -54,8 +54,11 @@ with sync_playwright() as pw:
     pg.reload(); pg.wait_for_function("window.__plantflat && window.__plantflat.frames()>2",timeout=60000)
     ok('events persist after reload (no re-migration)', len(pg.evaluate("__plantflat.events()"))==n)
     # new plant -> picker opens, choose basil -> sizes follow
-    pg.evaluate("__plantflat.placeAt(2.0,1.5)"); pg.wait_for_timeout(900)
-    ok('picker opens for new plant', pg.evaluate("document.getElementById('pf-pick').classList.contains('open')"))
+    pg.evaluate("__plantflat.placeAt(2.0,1.5)")
+    def waitfn(js, ms=15000):
+        try: pg.wait_for_function(js, timeout=ms); return True
+        except Exception: return False
+    ok('picker opens for new plant', waitfn("document.getElementById('pf-pick').classList.contains('open')"))
     pg.screenshot(path='tests/out/shot_picker.png')
     pg.click('#pk-body button[data-id=basilikum]'); pg.wait_for_timeout(400)
     sel=pg.evaluate("(()=>{const s=__plantflat.mode().sel;return null})()")
@@ -65,10 +68,8 @@ with sync_playwright() as pw:
     pg.screenshot(path='tests/out/shot_newplant.png')
     # save fail toast
     pg.evaluate("(()=>{Storage.prototype.setItem=function(){throw new Error('QuotaExceeded')}; return 1})()")
-    pg.click('#s-save'); pg.wait_for_timeout(300)
-    t=pg.evaluate("document.getElementById('pf-toast').textContent")
-    print('toast:',t)
-    ok('save fail toast', 'fehlgeschlagen' in t)
+    pg.click('#s-save')
+    ok('save fail toast', waitfn("document.getElementById('pf-toast').textContent.includes('fehlgeschlagen')", 5000))
     pg.screenshot(path='tests/out/shot_fail.png')
     # empty state
     ctx2=b.new_context(viewport={'width':412,'height':860})
