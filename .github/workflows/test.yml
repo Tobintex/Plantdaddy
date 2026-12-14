@@ -1,0 +1,25 @@
+name: Rauchtest
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Playwright installieren
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: App lokal starten und testen
+        run: |
+          (cd www && python -m http.server 8765 &) 
+          sleep 2
+          python tests/smoke.py

@@ -675,7 +675,10 @@ const state = {
   showPlantNames: true, // Namen an den Pflanzen-Markern (aus: nur Symbol)
   design: null, // Wohnung gestalten: { rooms: {id: {floor, wall}}, items: [...] }
   building: { floor: 7, total: 9 }, // Stockwerk der Wohnung / Geschosse des Hauses
+  events: [], // Pflege-Protokoll (seit v2): {t, uid, pid, name, room, type, ml, …} – ohne Obergrenze, bleibt beim Löschen einer Pflanze
 };
+// Felder aus neueren App-Versionen, die diese Version nicht kennt: beim Speichern unverändert mitschreiben
+var extraTop = {};
 // Gießen: lastWateredAt (ISO) + kurze Historie (max. 10 Einträge)
 const nowDate = () => new Date();
 const cleanNick = (v) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, 30) : '');
@@ -687,12 +690,36 @@ function validIso(v, maxMs) {
 }
 function wateringFields(p) {
   const maxMs = nowDate().getTime() + 86400000; // keine Zukunftsdaten
-  const last = validIso(p.lastWateredAt, maxMs) || nowDate().toISOString();
   let log = Array.isArray(p.waterLog) ? p.waterLog.map((v) => validIso(v, maxMs)).filter(Boolean) : [];
   log = [...new Set(log)].sort();
-  if (!log.length || log[log.length - 1] < last) log.push(last);
+  // Fehlt das Datum, das letzte echte Gießen nehmen – aber nie ein Gießen ins Protokoll erfinden
+  const last = validIso(p.lastWateredAt, maxMs) || log[log.length - 1] || nowDate().toISOString();
   return { lastWateredAt: last, waterLog: log.slice(-10) };
 }
+/* Pflege-Protokoll: jede Aktion ein Eintrag (Gießen mit ml, „noch feucht“, Ablauf). Grundlage für den Wasser-Verlauf. */
+const EV_MAX = 50000;
+function cleanEvents(arr) {
+  if (!Array.isArray(arr)) return [];
+  const maxMs = Date.now() + 86400000, out = [];
+  for (const e of arr) {
+    if (!e || typeof e !== 'object' || Array.isArray(e)) continue;
+    const t = validIso(e.t, maxMs); if (!t) continue;
+    if (typeof e.type !== 'string' || !e.type) continue; // unbekannte Typen (neuere Version) bleiben erhalten
+    const ml = e.ml === null || e.ml === undefined || e.ml === '' ? null : +e.ml;
+    out.push({ ...e, t, type: e.type.slice(0, 20), uid: typeof e.uid === 'string' ? e.uid.slice(0, 40) : '',
+      ml: Number.isFinite(ml) ? Math.round(clamp(ml, 0, 50000)) : null });
+  }
+  out.sort((a, b) => (a.t < b.t ? -1 : a.t > b.t ? 1 : 0));
+  return out.slice(-EV_MAX);
+}
+function logEvent(p, type, extra) {
+  const a = analyze(p.x, p.y);
+  const ev = { t: nowDate().toISOString(), uid: p.uid, pid: p.plantId, name: p.nick || plantDef(p.plantId).name, room: a ? a.roomId : null, type, ml: null, ...extra };
+  state.events.push(ev);
+  if (state.events.length > EV_MAX) state.events.splice(0, state.events.length - EV_MAX);
+  return ev;
+}
+function dropEvents(list) { const s = new Set(list.filter(Boolean)); if (s.size) state.events = state.events.filter((e) => !s.has(e)); }
 const dayNum = (d) => Math.round(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 86400000);
 // Fälligkeit: { days (negativ = überfällig), due, text, cls }
 function dueInfo(p, r) {
@@ -734,7 +761,10 @@ function load() {
           let id = typeof p.uid === 'string' && p.uid ? p.uid.slice(0, 40) : '';
           while (!id || seen.has(id)) id = uid();
           seen.add(id);
+          const extra = {}; // Felder aus neueren Versionen behalten
+          for (const k of Object.keys(p)) if (!PLANT_FIELDS.has(k) && !k.startsWith('_')) extra[k] = p[k];
           return {
+            ...extra,
             // unbekannte Art (z. B. umbenannt) behalten statt still zur ersten Art zu machen
             uid: id, plantId: known(p.plantId) || (typeof p.plantId === 'string' && p.plantId && p.plantId.length <= 40) ? p.plantId : fallbackId,
             x: clamp(p.x, bbox.minX - M, bbox.maxX + M), y: clamp(p.y, bbox.minY - M, bbox.maxY + M),
@@ -767,19 +797,39 @@ function load() {
     if (d.reminder && typeof d.reminder === 'object') {
       state.reminder = { on: d.reminder.on === true, h: Math.round(num(d.reminder.h, 8, 0, 23)), m: Math.round(num(d.reminder.m, 0, 0, 59)) };
     }
+    // Pflege-Protokoll; beim ersten Start mit v2 die bisherigen Gießdaten (max. 10 je Pflanze, ohne ml) übernehmen
+    state.events = cleanEvents(d.events);
+    if (!Array.isArray(d.events)) {
+      for (const p of state.plants) for (const t of p.waterLog) {
+        state.events.push({ t, uid: p.uid, pid: p.plantId, name: p.nick || plantDef(p.plantId).name, room: null, type: 'water', ml: null, src: 'v1' });
+      }
+      state.events = cleanEvents(state.events);
+    }
+    extraTop = {};
+    for (const k of Object.keys(d)) if (!TOP_FIELDS.has(k)) extraTop[k] = d[k];
   } catch (e) { /* storage unavailable */ }
 }
+const TOP_FIELDS = new Set(['v', 'plants', 'northDeg', 'lastPlantId', 'seenHint', 'reminder', 'showRoomNames', 'showPlantNames', 'wallMode', 'lamps', 'motion', 'design', 'building', 'events']);
+const PLANT_FIELDS = new Set(['uid', 'plantId', 'x', 'y', 'potDiameterCm', 'plantHeightCm', 'standCm', 'lastWateredAt', 'waterLog', 'nick', 'onItem', 'waterAdj', 'fbAt', 'ivAdj', 'dueShift', 'wetAt']);
 var saveLocked = false; // beim Laden einer Sicherung: nichts mehr überschreiben, bis neu gestartet ist
 function save() {
   if (saveLocked) return;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      v: 1, plants: state.plants, northDeg: state.northDeg, lastPlantId: state.lastPlantId, seenHint: state.seenHint,
+      ...extraTop,
+      v: 2, events: state.events, plants: state.plants, northDeg: state.northDeg, lastPlantId: state.lastPlantId, seenHint: state.seenHint,
       reminder: state.reminder, showRoomNames: state.showRoomNames, showPlantNames: state.showPlantNames, wallMode: state.wallMode, lamps: state.lamps, motion: state.motion, design: state.design, building: state.building,
     }));
-  } catch (e) { /* ignore */ }
+  } catch (e) { saveFailed(); }
   queueReminderSync();
   queueAutoBackup();
+}
+var saveFailAt = 0;
+function saveFailed() {
+  const n = Date.now(); if (n - saveFailAt < 60000) return; // höchstens einmal pro Minute melden
+  saveFailAt = n;
+  // kurz verzögert, damit ein gleichzeitiges „Gespeichert“ die Warnung nicht überdeckt
+  setTimeout(() => { try { toast('⚠ Speichern fehlgeschlagen – bitte in den Einstellungen „Sichern“ antippen', null, 6000); } catch (e) { /* UI noch nicht bereit */ } }, 60);
 }
 const planUpDeg = () => (state.northDeg != null ? state.northDeg : (+FP.planUpCompassDeg || 0));
 // Kompassrichtung eines Plan-Vektors (x rechts, y unten). Plan-oben = (0,-1) → planUpDeg, im Uhrzeigersinn.
@@ -2911,24 +2961,47 @@ const sheet = $('pf-sheet'), sheetBody = $('pf-sheet');
 function newPlant(x, y, plantId) {
   const lastId = state.lastPlantId && PLANTS.some((p) => p.id === state.lastPlantId) ? state.lastPlantId : (PLANTS[0] && PLANTS[0].id);
   const today = nowDate().toISOString();
-  return { uid: uid(), plantId: plantId || lastId, x, y, potDiameterCm: 18, plantHeightCm: 50, standCm: 0, lastWateredAt: today, waterLog: [today], nick: '', waterAdj: 1, fbAt: today, ivAdj: 1, dueShift: 0 }; // fbAt = heute: keine Ablauf-Frage direkt nach dem Platzieren
+  return { uid: uid(), plantId: plantId || lastId, x, y, potDiameterCm: 18, plantHeightCm: 50, standCm: 0, lastWateredAt: today, waterLog: [], nick: '', waterAdj: 1, fbAt: today, ivAdj: 1, dueShift: 0 }; // fbAt = heute: keine Ablauf-Frage direkt nach dem Platzieren
 }
 function placeNew(x, y, item) {
   const p = newPlant(x, y);
   if (item) { setOnItem(p, item); p.potDiameterCm = 14; p.plantHeightCm = 30; }
-  startDraft(p);
+  else applyStartSize(p);
+  autoSize.add(p);
+  startDraft(p, { pick: true });
+}
+// Neue Pflanze: Größe folgt der Art, bis Topf oder Höhe von Hand verstellt werden (nur auf dem Boden)
+const autoSize = new WeakSet();
+function applyStartSize(p) {
+  if (p.onItem || (p.standCm || 0) > 0) return;
+  const sz = START_SIZE[plantDef(p.plantId).cat]; if (!sz) return;
+  p.potDiameterCm = sz[0]; p.plantHeightCm = sz[1];
+}
+function setDraftSpecies(p, id) {
+  p.plantId = id;
+  if (autoSize.has(p)) {
+    applyStartSize(p);
+    for (const [elId, v] of [['s-pot', p.potDiameterCm], ['s-h', p.plantHeightCm]]) {
+      const el = $(elId); if (el) { el.value = v; pct(el); }
+    }
+    if ($('s-pot-v')) $('s-pot-v').textContent = p.potDiameterCm + ' cm';
+    if ($('s-h-v')) $('s-h-v').textContent = p.plantHeightCm + ' cm';
+  }
+  syncPlantObj(p); updateSelection(); refreshSheet();
 }
 function setOnItem(p, item) {
   if (item) { p.onItem = item.id; p.standCm = Math.round(surfaceTop(item) * 100); }
   else if (p.onItem) { p.onItem = undefined; p.standCm = 0; }
 }
-function startDraft(p) {
+function startDraft(p, { pick = false } = {}) {
   if (selected) closeSheet({ restoreView: false });
   draft = p;
   if (!state.seenHint) { state.seenHint = true; save(); }
   updateHint();
   syncPlantObj(p);
   openPlant(p, { isNew: true, focus: true });
+  // Art zuerst bewusst wählen, statt still die zuletzt benutzte zu übernehmen
+  if (pick) setTimeout(() => { if (selected === p && draft === p) openPicker(p.plantId, (id) => { if (selected === p) setDraftSpecies(p, id); }); }, 380);
 }
 function openPlant(p, { isNew = false, focus = false } = {}) {
   closeAux(); endAdd();
@@ -3071,7 +3144,8 @@ function renderSheet(isNew) {
     syncPlantObj(p); updateSelection(); refreshSheet();
     focusPlant(p);
   });
-  sel.addEventListener('click', () => openPicker(p.plantId, (id) => { if (id === p.plantId) return; p.plantId = id; syncPlantObj(p); updateSelection(); refreshSheet(); }));
+  sel.addEventListener('click', () => openPicker(p.plantId, (id) => { if (id === p.plantId) return; setDraftSpecies(p, id); }));
+  for (const el of [pot, hh]) for (const ev of ['pointerdown', 'keydown']) el.addEventListener(ev, () => autoSize.delete(p)); // von Hand verstellt
   // Beim Ziehen höchstens einmal pro Bild neu aufbauen (ohne Schatten), Schatten erst beim Loslassen
   let liveRaf = 0;
   const live = () => { if (liveRaf) return; liveRaf = requestAnimationFrame(() => { liveRaf = 0; if (selected !== p) return; syncPlantObj(p, false); updateSelection(); refreshSheet(); }); };
@@ -3137,7 +3211,7 @@ function placeNewOnSill(o, ax, ay) {
   if (!placesFor(plantDef(p.plantId)).includes('sill')) p.plantId = 'basilikum'; // große Pflanzen gehören nicht aufs Fensterbrett
   p.potDiameterCm = 14; p.plantHeightCm = 25;
   if (!placeOnSill(p, o, ax, ay)) return;
-  startDraft(p);
+  startDraft(p, { pick: true });
 }
 function disarmDelete() {
   clearTimeout(deleteArmTimer);
@@ -3229,7 +3303,8 @@ function renderFeedback(p, r, justNow) {
     p.fbAt = p.lastWateredAt;
     const next = Math.max(20, round10(r.mlBase * k));
     const msg = next === poured ? 'Passt – Menge bleibt' : `Nächstes Mal ${fmtInt(next)} ml statt ${fmtInt(poured)} ml`;
-    setAdj(p, k, msg, { k: k0, fb: prevFb });
+    const ev = state.plants.includes(p) ? logEvent(p, 'runoff', { ml: Math.round(ml), poured: Math.round(poured) }) : null;
+    setAdj(p, k, msg, { k: k0, fb: prevFb, ev });
   };
   $('fb-none').addEventListener('click', () => submit(0));
   $('fb-ok').addEventListener('click', () => { const v = +inp.value; if (!inp.value || !Number.isFinite(v) || v < 0) { inp.focus(); return; } submit(v); });
@@ -3239,7 +3314,7 @@ function setAdj(p, k, msg, prev = { k: +p.waterAdj || 1, fb: p.fbAt }) {
   p.waterAdj = k;
   if (state.plants.includes(p)) save();
   afterWaterChange(); renderMiniBadges();
-  toast(msg, () => { p.waterAdj = prev.k; p.fbAt = prev.fb; if (state.plants.includes(p)) save(); afterWaterChange(); renderMiniBadges(); });
+  toast(msg, () => { p.waterAdj = prev.k; p.fbAt = prev.fb; if (prev.ev) dropEvents([prev.ev]); if (state.plants.includes(p)) save(); afterWaterChange(); renderMiniBadges(); });
 }
 function saveSelected() { if (selected) closeSheet(); }
 function deleteSelected() {
@@ -3257,8 +3332,12 @@ function waterPlants(list) {
   if (!list.length) return;
   const now = nowDate().toISOString();
   const before = list.map((p) => ({ p, last: p.lastWateredAt, log: (p.waterLog || []).slice(), sh: p.dueShift || 0, ki: p.ivAdj, wet: p.wetAt }));
-  const learned = [];
+  const learned = [], evs = [];
   for (const p of list) {
+    if (state.plants.includes(p)) {
+      const { r } = compute(p);
+      evs.push(logEvent(p, 'water', r && isDip(r) ? { dip: true } : { ml: r ? Math.round(r.mlPerWatering) : null, pot: p.potDiameterCm }));
+    }
     // War die Erde beim fälligen Termin noch feucht, ist die echte Trocknungszeit länger → Rhythmus lernen
     const sh = Math.round(+p.dueShift || 0);
     if (sh > 0 && p.lastWateredAt) {
@@ -3287,6 +3366,7 @@ function waterPlants(list) {
   else if (learned.length > 1) msg += ` · Rhythmus für ${learned.length} Pflanzen angepasst`;
   toast(msg, () => {
     for (const b of before) { b.p.lastWateredAt = b.last; b.p.waterLog = b.log; b.p.dueShift = b.sh; b.p.ivAdj = b.ki; b.p.wetAt = b.wet; }
+    dropEvents(evs);
     save(); afterWaterChange();
   });
 }
@@ -3297,8 +3377,10 @@ function snoozePlants(list) {
   const before = items.map(({ p }) => ({ p, sh: p.dueShift || 0, wet: p.wetAt }));
   const now = nowDate().toISOString();
   let S = 0;
+  const evs = [];
   for (const { p, d } of items) {
     const s = snoozeDaysFor(d.iv);
+    if (state.plants.includes(p)) evs.push(logEvent(p, 'snooze', { days: s }));
     S = Math.max(S, s);
     p.dueShift = Math.min(60, (p.dueShift || 0) + Math.max(0, s - d.days));
     p.wetAt = now;
@@ -3307,6 +3389,7 @@ function snoozePlants(list) {
   afterWaterChange();
   toast(`Noch feucht – ${S === 1 ? 'morgen' : `in ${S} Tagen`} nochmal prüfen`, () => {
     for (const b of before) { b.p.dueShift = b.sh; b.p.wetAt = b.wet; }
+    dropEvents(evs);
     save(); afterWaterChange();
   });
 }
@@ -3759,10 +3842,11 @@ function renderList() {
       ${dueL.length ? `<div class="pf-grp" id="l-due"><h3 class="due">Fällig (${dueL.length} · ${vol(sumMl)})</h3><button id="l-all">Alle gegossen</button></div>
         ${dueL.map(row).join('')}` : '<div class="pf-grp" id="l-due"><h3>Fällig (0)</h3></div><div class="pf-list-empty" style="padding:6px 0 10px">Heute ist nichts zu gießen. 🌿</div>'}
       ${soon.length ? `<div class="pf-grp" id="l-soon"><h3>Demnächst</h3></div>${soon.map(row).join('')}` : ''}`
-    : '<div class="pf-list-empty">Noch keine Pflanzen.<br>Tippe in der 3D-Ansicht auf den Boden oder ein Fenster, um deine erste Pflanze zu platzieren.</div>'}
+    : '<div class="pf-list-empty">Noch keine Pflanzen.<br>Tippe unten auf ＋ und dann auf den Boden, ein Fenster oder ein Möbelstück.<br><button type="button" class="pf-water" id="l-add" style="margin-top:12px">＋ Erste Pflanze hinzufügen</button></div>'}
     <button class="pf-rlink" id="l-share"><span class="ic">📄</span><span class="t"><b>Gießplan teilen</b><span>PDF für deine Urlaubsvertretung – per WhatsApp & Co.</span></span></button>
     <button class="pf-rlink" id="l-recs"><span class="ic">🪴</span><span class="t"><b>Was passt wohin?</b><span>Freie Plätze und passende Pflanzen je Raum</span></span></button>`;
   $('l-close').addEventListener('click', closeAux);
+  const la = $('l-add'); if (la) la.addEventListener('click', () => startAdd());
   $('l-recs').addEventListener('click', () => openRecs());
   $('l-share').addEventListener('click', () => openShare());
   $('l-rem').addEventListener('click', () => openReminder('list'));
@@ -5063,7 +5147,7 @@ function initNativeReminders() {
 /* Misc UI                                                             */
 /* ------------------------------------------------------------------ */
 let toastTimer = null;
-function toast(msg, undo) {
+function toast(msg, undo, ms) {
   const t = $('pf-toast');
   t.textContent = msg;
   t.classList.toggle('act', !!undo);
@@ -5073,7 +5157,7 @@ function toast(msg, undo) {
     t.append(' · '); t.appendChild(b);
   }
   t.classList.remove('hide');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('hide'), undo ? 4500 : 1600);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('hide'), ms || (undo ? 4500 : 1600));
 }
 function dueCount() { return state.plants.reduce((n, p) => n + (dueInfo(p, compute(p).r).due ? 1 : 0), 0); }
 function updateCount() {
@@ -5352,6 +5436,8 @@ window.__plantflat = {
   thumbs: () => thumbs.size,
   thumb: (id) => thumbs.get(id),
   live: (id) => { const L = live.get(id); return L && { droop: L.u.uDroop.value, pale: L.u.uPale.value, anim: L.anim }; },
+  events: () => state.events,
+  snooze: (id) => { const p = state.plants.find((q) => q.uid === id); if (p) snoozePlants([p]); },
   water: (id) => { const p = state.plants.find((q) => q.uid === id); if (p) waterPlants([p]); },
   fx: () => fx.length,
   fxSlow: (v) => { fxSlow = v; },
